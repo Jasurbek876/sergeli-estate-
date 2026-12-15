@@ -1,0 +1,202 @@
+/* ===== General ===== */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+section {
+  scroll-margin-top: 60px; /* keep headings visible under the sticky navbar */
+}
+
+/* ===== Hero (Carousel with background photos) ===== */
+.hero-slide {
+  height: 85vh;
+  min-height: 500px;
+  background-size: cover;
+  background-position: center;
+  /* fallback color if the photo fails to load */
+  background-color: #13315c;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(8, 20, 40, 0.85) 0%, rgba(8, 20, 40, 0.45) 100%);
+}
+
+.hero-content {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.carousel-item.active .hero-content > * {
+  animation: fadeUp 0.8s ease both;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(25px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Stats bar overlapping the hero */
+.stats-bar {
+  position: relative;
+  margin-top: -45px;
+  z-index: 5;
+}
+
+/* ===== Parallax photo block ===== */
+.cta-photo {
+  position: relative;
+  min-height: 420px;
+  background: #13315c url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=1920&q=80') center / cover fixed;
+}
+
+/* ===== Property cards ===== */
+.property-card {
+  border: none;
+  border-radius: 16px;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.property-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+}
+
+.property-img {
+  position: relative;
+  height: 220px;
+  font-size: 5rem;
+  background: linear-gradient(135deg, #e8f0fe, #c9dcfb);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Photo on top of the fallback emoji */
+.property-img img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s;
+}
+
+.property-card:hover .property-img img {
+  transform: scale(1.07);
+}
+
+.property-img .badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  font-size: 0.75rem;
+  z-index: 2;
+}
+
+.fav-btn {
+  z-index: 2;
+}
+
+.detail-img {
+  height: 260px;
+  border-radius: 12px;
+}
+
+.fav-thumb {
+  width: 60px;
+  height: 45px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.fav-btn {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  background: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  font-size: 1.1rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.fav-btn .bi-heart-fill {
+  color: #dc3545;
+}
+
+.price {
+  color: #1e6fd9;
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+
+.features span {
+  margin-right: 12px;
+  font-size: 0.85rem;
+  color: #6c757d;
+}
+
+/* ===== Services ===== */
+.step-icon {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto;
+  border-radius: 50%;
+  background: #1e6fd9;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+}
+
+/* ===== Favorites ===== */
+.fav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.fav-item-emoji {
+  font-size: 2rem;
+}
+
+.empty-box {
+  text-align: center;
+  color: #999;
+  margin-top: 40px;
+}
+
+.empty-box i {
+  font-size: 3rem;
+}
+
+/* ===== Mobile call button ===== */
+.call-btn {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  z-index: 1000;
+}
